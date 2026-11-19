@@ -5,17 +5,26 @@ import {
   Brain,
   CheckCircle2,
   Eye,
+  Languages,
   Play,
   RotateCcw,
   Signpost,
   Target,
   Trophy,
+  Wrench,
   XCircle,
   type LucideIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { buildQuiz, quizModeLabels } from '../content/quiz'
+import {
+  buildQuiz,
+  buildTechnicalQuestions,
+  buildVocabQuestions,
+  quizModeLabels,
+  technicalQuizEntries,
+  vocabQuizEntries,
+} from '../content/quiz'
 import type { QuizMode, QuizQuestion } from '../content/quiz'
 import { ProgressBar } from '../components/ProgressBar'
 import { Sign } from '../components/diagrams/primitives'
@@ -25,6 +34,104 @@ type Phase = 'intro' | 'playing' | 'result'
 type BestScores = Partial<Record<QuizMode, number>>
 
 const BEST_KEY = 'gdn-quiz-best-v1'
+const VOCAB_CYCLE_KEY = 'gdn-vocab-quiz-cycle-v1'
+const TECHNICAL_CYCLE_KEY = 'gdn-technical-quiz-cycle-v1'
+
+interface QuizCycle {
+  cycle: string[]
+  cursor: number
+}
+
+function shuffleKeys(keys: string[]): string[] {
+  const copy = [...keys]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+function readCycle(storageKey: string): QuizCycle | null {
+  try {
+    const raw = localStorage.getItem(storageKey)
+    if (!raw) return null
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return null
+    const candidate = parsed as Record<string, unknown>
+    if (!Array.isArray(candidate.cycle) || typeof candidate.cursor !== 'number') return null
+    return {
+      cycle: candidate.cycle.filter((key): key is string => typeof key === 'string'),
+      cursor: Math.max(0, Math.floor(candidate.cursor)),
+    }
+  } catch {
+    return null
+  }
+}
+
+function writeCycle(storageKey: string, value: QuizCycle): void {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(value))
+  } catch {
+    return
+  }
+}
+
+function takeCycleBatch(allKeys: string[], storageKey: string, count: number): string[] {
+  const validKeys = new Set(allKeys)
+  const stored = readCycle(storageKey)
+  let cycle = stored
+    ? Array.from(new Set(stored.cycle.filter((key) => validKeys.has(key))))
+    : []
+  let cursor = stored ? stored.cursor : 0
+
+  if (cycle.length === 0 || cursor >= cycle.length) {
+    cycle = shuffleKeys(allKeys)
+    cursor = 0
+  }
+
+  let selectedKeys = cycle.slice(cursor, cursor + count)
+  cursor += selectedKeys.length
+
+  if (selectedKeys.length < count) {
+    const taken = new Set(selectedKeys)
+    const fresh = shuffleKeys(allKeys.filter((key) => !taken.has(key)))
+    const fill = fresh.slice(0, count - selectedKeys.length)
+    selectedKeys = [...selectedKeys, ...fill]
+    cycle = fresh
+    cursor = fill.length
+  }
+
+  writeCycle(storageKey, { cycle, cursor })
+  return selectedKeys
+}
+
+function takeVocabBatch(count: number): QuizQuestion[] {
+  const selectedKeys = takeCycleBatch(
+    vocabQuizEntries.map((entry) => entry.de),
+    VOCAB_CYCLE_KEY,
+    count,
+  )
+  const entriesByKey = new Map(vocabQuizEntries.map((entry) => [entry.de, entry]))
+  const selected = selectedKeys.flatMap((key) => {
+    const entry = entriesByKey.get(key)
+    return entry ? [entry] : []
+  })
+  return buildVocabQuestions(selected)
+}
+
+function takeTechnicalBatch(count: number): QuizQuestion[] {
+  const selectedKeys = takeCycleBatch(
+    technicalQuizEntries.map((entry) => entry.id),
+    TECHNICAL_CYCLE_KEY,
+    count,
+  )
+  const entriesByKey = new Map(technicalQuizEntries.map((entry) => [entry.id, entry]))
+  const selected = selectedKeys.flatMap((key) => {
+    const entry = entriesByKey.get(key)
+    return entry ? [entry] : []
+  })
+  return buildTechnicalQuestions(selected)
+}
 
 const modeMeta: { id: QuizMode; title: string; description: string; icon: LucideIcon }[] = [
   {
@@ -51,6 +158,18 @@ const modeMeta: { id: QuizMode; title: string; description: string; icon: Lucide
     description: 'Junctions, turns, Autobahn and road scenes.',
     icon: Eye,
   },
+  {
+    id: 'vocab',
+    title: 'Vocabulary',
+    description: 'German words, phrases and examiner commands.',
+    icon: Languages,
+  },
+  {
+    id: 'technical',
+    title: 'Technical questions',
+    description: 'Show-me and tell-me questions from the practical test.',
+    icon: Wrench,
+  },
 ]
 
 function readBest(): BestScores {
@@ -60,7 +179,7 @@ function readBest(): BestScores {
     const parsed: unknown = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object') return {}
     const result: BestScores = {}
-    for (const mode of ['mixed', 'rules', 'signs', 'visual'] as QuizMode[]) {
+    for (const mode of ['mixed', 'rules', 'signs', 'visual', 'vocab', 'technical'] as QuizMode[]) {
       const value = (parsed as Record<string, unknown>)[mode]
       if (typeof value === 'number' && value >= 0 && value <= 100) result[mode] = value
     }
@@ -79,6 +198,8 @@ function topicLabel(topic: QuizQuestion['topic']) {
     manoeuvres: 'Manoeuvre',
     rules: 'Rules',
     signs: 'Traffic sign',
+    vocab: 'Vocabulary',
+    technical: 'Technical',
   }[topic]
 }
 
@@ -109,7 +230,12 @@ export function Quiz() {
   const [best, setBest] = useState<BestScores>(readBest)
 
   const startQuiz = (nextMode: QuizMode) => {
-    const quiz = buildQuiz(nextMode, 10)
+    const quiz =
+      nextMode === 'vocab'
+        ? takeVocabBatch(10)
+        : nextMode === 'technical'
+          ? takeTechnicalBatch(10)
+          : buildQuiz(nextMode, 10)
     setMode(nextMode)
     setQuestions(quiz)
     setAnswers(Array(quiz.length).fill(null))
@@ -172,10 +298,10 @@ export function Quiz() {
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-[38px]">Driving quiz</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
           Ten questions per round, with instant feedback and an explanation after every answer.
-          Choose a mixed round or focus on road rules or traffic signs.
+          Choose a mixed round or focus on road rules, traffic signs, vocabulary or technical questions.
         </p>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {modeMeta.map((item) => {
             const Icon = item.icon
             const bestScore = best[item.id]
@@ -397,7 +523,7 @@ export function Quiz() {
           <span className="text-[10px] font-medium text-ink-soft">{quizModeLabels[mode]}</span>
         </div>
 
-        <h1 className="mt-3 text-xl font-bold leading-snug tracking-tight text-ink sm:text-2xl">
+        <h1 className="mt-3 whitespace-pre-line text-xl font-bold leading-snug tracking-tight text-ink sm:text-2xl">
           {question.prompt}
         </h1>
 

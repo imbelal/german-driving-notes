@@ -3,6 +3,7 @@ export interface VocabEntry {
   en: string
   note?: string
   speakAs?: string
+  important?: boolean
 }
 
 export interface VocabSection {
@@ -21,7 +22,7 @@ export const survivalPhrases: VocabEntry[] = [
   { de: 'Ist das richtig so?', en: 'Is this right?' },
 ]
 
-export const vocabSections: VocabSection[] = [
+const rawVocabSections: VocabSection[] = [
   {
     id: 'commands',
     title: 'Starting, stopping and ending',
@@ -144,6 +145,44 @@ export const vocabSections: VocabSection[] = [
     ],
   },
   {
+    id: 'automatic',
+    title: 'Automatic car and parking',
+    description: 'Useful words for the automatic controls, parking and everyday driving.',
+    entries: [
+      { de: 'das Automatikgetriebe', en: 'automatic transmission' },
+      { de: 'der Wählhebel', en: 'selector lever' },
+      { de: 'die Fahrstufe', en: 'gear position' },
+      { de: 'die Parkstellung P', en: 'park position P' },
+      { de: 'die Feststellbremse', en: 'parking brake' },
+      { de: 'die P-Taste', en: 'P button' },
+      { de: 'das Bremspedal', en: 'brake pedal' },
+      { de: 'das Gaspedal', en: 'accelerator pedal' },
+      { de: 'der Rückwärtsgang', en: 'reverse gear' },
+      { de: 'der Vorwärtsgang', en: 'forward gear' },
+      { de: 'die Neutralstellung N', en: 'neutral position N' },
+      { de: 'parken', en: 'park' },
+      { de: 'einparken', en: 'park in a space' },
+      { de: 'ausparken', en: 'pull out of a parking space' },
+      { de: 'rückwärts', en: 'backwards / in reverse' },
+      { de: 'vorwärts', en: 'forwards' },
+      { de: 'der Abstand', en: 'distance / gap' },
+      { de: 'Abstand halten', en: 'keep your distance' },
+      { de: 'die Geschwindigkeit', en: 'speed' },
+      { de: 'zügig', en: 'brisk / at a reasonable pace' },
+      { de: 'rechtzeitig', en: 'in good time' },
+      { de: 'anhalten', en: 'stop' },
+      { de: 'losfahren', en: 'drive off' },
+      { de: 'die Lenkradsperre', en: 'steering lock' },
+      { de: 'der Warnblinker', en: 'hazard warning lights' },
+      { de: 'der Rückstrahler', en: 'rear reflector' },
+      { de: 'die Bremsleuchte', en: 'brake light' },
+      { de: 'der Blinker', en: 'indicator' },
+      { de: 'der Reifendruck', en: 'tyre pressure' },
+      { de: 'die Profiltiefe', en: 'tread depth' },
+      { de: 'die Tankstelle', en: 'petrol station' },
+    ],
+  },
+  {
     id: 'feedback',
     title: 'Examiner feedback and result',
     description: 'Short phrases you may hear during or after the test.',
@@ -187,3 +226,49 @@ export const vocabSections: VocabSection[] = [
     ],
   },
 ]
+
+const importantSections = new Set(['commands', 'directions'])
+
+const importantPhrases = new Set([
+  'die Kreuzung',
+  'die Ampel',
+  'die Vorfahrt',
+  'Vorfahrt gewähren',
+  'rechts vor links',
+  'der Schulterblick',
+  'längs einparken',
+  'vorwärts einparken',
+  'rückwärts einparken',
+  'wenden',
+  'die Gefahrenbremsung',
+  'blinken',
+  'die Ausfahrt',
+  'der Stau',
+  'die Rettungsgasse',
+  'Wo ist das Warndreieck?',
+  'Wo ist der Verbandskasten?',
+  'Wie prüfen Sie den Reifendruck?',
+  'Wie prüfen Sie die Profiltiefe?',
+  'Was bedeutet diese Kontrollleuchte?',
+  'Wie stellen Sie die Spiegel ein?',
+  'der Wählhebel',
+  'die Parkstellung P',
+  'die Feststellbremse',
+  'die P-Taste',
+  'parken',
+  'einparken',
+  'ausparken',
+  'rückwärts',
+  'vorwärts',
+  'der Abstand',
+  'Abstand halten',
+  'die Geschwindigkeit',
+])
+
+export const vocabSections: VocabSection[] = rawVocabSections.map((section) => ({
+  ...section,
+  entries: section.entries.map((entry) => ({
+    ...entry,
+    important: entry.important ?? (importantSections.has(section.id) || importantPhrases.has(entry.de)),
+  })),
+}))

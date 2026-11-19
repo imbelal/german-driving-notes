@@ -1,8 +1,9 @@
-import { ArrowRight, Info, Search, Wrench } from 'lucide-react'
+import { ArrowRight, Info, Search, Star, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SpeakButton } from '../components/SpeakButton'
 import { VoiceControl } from '../components/VoiceControl'
+import { AutomaticCockpit } from '../components/diagrams/technical/AutomaticCockpit'
 import { technicalSections } from '../content/technicalQuestions'
 import { useGermanVoice } from '../hooks/useGermanVoice'
 
@@ -98,9 +99,15 @@ export function TechnicalQuestions() {
         </label>
       </div>
 
-      <p className="mt-3 text-[10.5px] font-medium text-ink-soft">
-        {visibleQuestions} of {totalQuestions} questions
-      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-[10.5px] font-medium text-ink-soft">
+        <span>
+          {visibleQuestions} of {totalQuestions} questions
+        </span>
+        <span className="inline-flex items-center gap-1 text-navy">
+          <Star className="h-3 w-3 fill-current text-amber" />
+          Important question
+        </span>
+      </div>
 
       {visibleSections.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-line bg-card p-8 text-center">
@@ -130,20 +137,39 @@ export function TechnicalQuestions() {
                 </span>
               </div>
 
+              {section.visual === 'automatic-cockpit' && (
+                <div className="mt-4">
+                  <AutomaticCockpit />
+                </div>
+              )}
+
               <div className="mt-3 grid gap-4 lg:grid-cols-2">
                 {section.items.map((item) => (
-                  <article key={item.id} className="print-card flex flex-col rounded-2xl border border-line bg-card p-4 sm:p-5">
+                  <article
+                    key={item.id}
+                    className={`print-card flex flex-col rounded-2xl border bg-card p-4 sm:p-5 ${
+                      item.important ? 'border-amber/50 ring-1 ring-amber/20' : 'border-line'
+                    }`}
+                  >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                            item.kind === 'show'
-                              ? 'bg-navy/8 text-navy'
-                              : 'bg-amber-soft text-navy'
-                          }`}
-                        >
-                          {item.kind === 'show' ? 'Show me' : 'Tell me'}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
+                              item.kind === 'show'
+                                ? 'bg-navy/8 text-navy'
+                                : 'bg-amber-soft text-navy'
+                            }`}
+                          >
+                            {item.kind === 'show' ? 'Show me' : 'Tell me'}
+                          </span>
+                          {item.important && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-soft px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-navy">
+                              <Star className="h-2.5 w-2.5 fill-current text-amber" />
+                              Important
+                            </span>
+                          )}
+                        </div>
                         <h3 className="mt-2 text-[14px] font-bold leading-snug text-ink">{item.questionDe}</h3>
                         <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{item.questionEn}</p>
                       </div>

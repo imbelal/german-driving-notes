@@ -1,6 +1,7 @@
 export interface TechnicalQuestion {
   id: string
   kind: 'show' | 'tell'
+  important?: boolean
   questionDe: string
   questionEn: string
   answerDe: string
@@ -11,6 +12,7 @@ export interface TechnicalSection {
   id: string
   title: string
   description: string
+  visual?: 'automatic-cockpit'
   items: TechnicalQuestion[]
 }
 
@@ -418,6 +420,179 @@ export const technicalSections: TechnicalSection[] = [
           'Die Partikelfilter-Leuchte zeigt eine Beladung des Filters. Ich fahre nach Herstellervorgabe weiter, damit die Regeneration stattfinden kann, und vermeide kurze Stopps.',
         answerEn:
           'The particulate filter light indicates that the filter is loaded. I continue driving as the manufacturer specifies so regeneration can take place, and avoid short stops.',
+      },
+    ],
+  },
+  {
+    id: 'automatic',
+    title: 'Automatic car',
+    description: 'Technical questions specific to driving an automatic car.',
+    visual: 'automatic-cockpit',
+    items: [
+      {
+        id: 'park-ready',
+        kind: 'tell',
+        important: true,
+        questionDe: 'Wie machen Sie das Auto parkfertig?',
+        questionEn: 'How do you get the car ready for parking?',
+        answerDe:
+          'Ich bremse bis zum Stillstand, drücke die P-Taste (Feststellbremse) und schalte den Motor aus. Danach prüfe ich Fenster und Türen und schließe das Auto ab.',
+        answerEn:
+          'I brake to a stop, press the P button (parking brake) and switch off the engine. Then I check the windows and doors and lock the car.',
+      },
+      {
+        id: 'steering-lock',
+        kind: 'tell',
+        questionDe: 'Wie funktioniert die Lenkradsperre?',
+        questionEn: 'How does the steering lock work?',
+        answerDe:
+          'Die Lenkradsperre ist automatisch. Sie rastet beim Ausschalten des Motors ein, weil das Auto ein Automatikgetriebe hat.',
+        answerEn:
+          'The steering lock is automatic. It engages when the engine is switched off because the car has an automatic transmission.',
+      },
+      {
+        id: 'steering-lock-when',
+        kind: 'tell',
+        questionDe: 'Wann aktiviert sich die Lenkradsperre?',
+        questionEn: 'When does the steering lock engage?',
+        answerDe: 'Wenn ich das Auto ausschalte, rastet die Lenkradsperre automatisch ein.',
+        answerEn: 'When I switch off the car, the steering lock engages automatically.',
+      },
+      {
+        id: 'hazard-switch',
+        kind: 'show',
+        important: true,
+        questionDe: 'Wo ist der Warnblinker?',
+        questionEn: 'Where is the hazard warning switch?',
+        answerDe: 'Der Warnblinker ist am Mitteltunnel, neben dem Lautstärkeregler.',
+        answerEn: 'The hazard warning switch is on the centre console, next to the volume control.',
+      },
+      {
+        id: 'hazard-when',
+        kind: 'tell',
+        important: true,
+        questionDe: 'Wann schalten Sie den Warnblinker ein?',
+        questionEn: 'When do you switch on the hazard warning lights?',
+        answerDe: 'Ich schalte den Warnblinker bei SUPA ein: Stau, Unfall, Panne, Abschleppen.',
+        answerEn: 'I switch on the hazard lights for SUPA: traffic jam, accident, breakdown or towing.',
+      },
+      {
+        id: 'exit-car',
+        kind: 'tell',
+        important: true,
+        questionDe: 'Wie steigen Sie aus?',
+        questionEn: 'How do you get out of the car?',
+        answerDe:
+          'Ich schaue nach rechts, in den Innenspiegel und über die linke Schulter. Dann öffne ich die Tür vorsichtig und schaue noch einmal.',
+        answerEn:
+          'I look right, in the interior mirror and over my left shoulder. Then I open the door carefully and look again.',
+      },
+      {
+        id: 'handbrake-on',
+        kind: 'tell',
+        questionDe: 'Woran erkennen Sie, dass die Handbremse angezogen ist?',
+        questionEn: 'How do you know the parking brake is on?',
+        answerDe: 'Ich sehe die LED an der P-Taste und das rote P im Display.',
+        answerEn: 'I see the LED on the P button and the red P in the display.',
+      },
+      {
+        id: 'brake-count',
+        kind: 'tell',
+        questionDe: 'Wie viele Bremsen hat das Auto?',
+        questionEn: 'How many brakes does the car have?',
+        answerDe: 'Das Auto hat drei Bremsen: die Handbremse, die Fußbremse und die Motorbremse.',
+        answerEn: 'The car has three brakes: the parking brake, the foot brake and the engine brake.',
+      },
+      {
+        id: 'foot-brake-check',
+        kind: 'tell',
+        questionDe: 'Wie prüfen Sie, ob die Fußbremse richtig funktioniert?',
+        questionEn: 'How do you check that the foot brake works properly?',
+        answerDe:
+          'Ich fahre langsam, bremse vorsichtig und wenn das Auto gleichmäßig stoppt, ist die Bremse in Ordnung.',
+        answerEn:
+          'I drive slowly, brake carefully and if the car stops evenly, the brake is fine.',
+      },
+      {
+        id: 'brake-pressure-point',
+        kind: 'tell',
+        questionDe: 'Wie prüfen Sie den Druckpunkt der Fußbremse?',
+        questionEn: 'How do you check the pressure point of the foot brake?',
+        answerDe: 'Ich drücke die Fußbremse und spüre Gegendruck.',
+        answerEn: 'I press the foot brake and feel counter-pressure.',
+      },
+      {
+        id: 'tyre-check',
+        kind: 'tell',
+        important: true,
+        questionDe: 'Was prüfen Sie regelmäßig an den Reifen?',
+        questionEn: 'What do you check regularly on the tyres?',
+        answerDe:
+          'Ich prüfe die Profiltiefe (mindestens 1,6 mm), äußere Schäden und den Reifendruck.',
+        answerEn:
+          'I check the tread depth (at least 1.6 mm), external damage and the tyre pressure.',
+      },
+      {
+        id: 'rear-reflector',
+        kind: 'tell',
+        questionDe: 'Wozu dient der Rückstrahler?',
+        questionEn: 'What is the rear reflector for?',
+        answerDe:
+          'Der Rückstrahler ist hinten am Auto. Er reflektiert Licht und macht das Fahrzeug bei Dunkelheit sichtbar.',
+        answerEn:
+          'The rear reflector is at the back of the car. It reflects light and makes the vehicle visible in the dark.',
+      },
+      {
+        id: 'rear-reflector-check',
+        kind: 'tell',
+        questionDe: 'Worauf achten Sie beim Rückstrahler?',
+        questionEn: 'What do you check on the rear reflector?',
+        answerDe: 'Der Rückstrahler darf nicht kaputt, nicht schmutzig und nicht verdeckt sein.',
+        answerEn: 'The rear reflector must not be broken, dirty or covered.',
+      },
+      {
+        id: 'tyre-pressure-check',
+        kind: 'tell',
+        questionDe: 'Wie prüfen Sie den Reifendruck?',
+        questionEn: 'How do you check the tyre pressure?',
+        answerDe:
+          'Ich prüfe den Reifendruck bei kalten Reifen an der Tankstelle mit einem Messgerät und vergleiche ihn mit der Herstellerangabe.',
+        answerEn:
+          'I check the tyre pressure when the tyres are cold at a petrol station with a gauge and compare it with the manufacturer’s figure.',
+      },
+      {
+        id: 'brake-light-count',
+        kind: 'tell',
+        questionDe: 'Wie viele Bremsleuchten hat das Auto und wo sind sie?',
+        questionEn: 'How many brake lights does the car have and where are they?',
+        answerDe: 'Das Auto hat drei Bremsleuchten: zwei unten und eine oben.',
+        answerEn: 'The car has three brake lights: two below and one above.',
+      },
+      {
+        id: 'heating',
+        kind: 'show',
+        questionDe: 'Wo ist die Heizung und wie viele hat das Auto?',
+        questionEn: 'Where is the heating and how many does the car have?',
+        answerDe: 'Die Heizung ist im Armaturenbrett. Das Auto hat zwei: vorne und hinten.',
+        answerEn: 'The heating is in the dashboard. The car has two: front and rear.',
+      },
+      {
+        id: 'indicator-count',
+        kind: 'tell',
+        questionDe: 'Wie viele Blinkleuchten hat das Auto und wo sind sie?',
+        questionEn: 'How many indicator lights does the car have and where are they?',
+        answerDe:
+          'Das Auto hat sechs Blinkleuchten: zwei vorne, zwei in den Außenspiegeln und zwei hinten.',
+        answerEn:
+          'The car has six indicator lights: two at the front, two in the side mirrors and two at the rear.',
+      },
+      {
+        id: 'horn',
+        kind: 'show',
+        questionDe: 'Wo ist die Hupe?',
+        questionEn: 'Where is the horn?',
+        answerDe: 'Die Hupe ist in der Mitte des Lenkrads.',
+        answerEn: 'The horn is in the centre of the steering wheel.',
       },
     ],
   },

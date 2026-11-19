@@ -1,4 +1,4 @@
-import { ArrowRight, Info, Languages, Search } from 'lucide-react'
+import { ArrowRight, Info, Languages, Search, Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SpeakButton } from '../components/SpeakButton'
@@ -9,9 +9,16 @@ import { useGermanVoice } from '../hooks/useGermanVoice'
 
 function EntryRow({ entry, voice }: { entry: VocabEntry; voice: SpeechSynthesisVoice | null }) {
   return (
-    <li className="flex items-start justify-between gap-3 rounded-xl bg-paper px-3.5 py-3">
+    <li
+      className={`flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 ${
+        entry.important ? 'border border-amber/40 bg-amber-soft/30' : 'bg-paper'
+      }`}
+    >
       <div className="min-w-0">
-        <p className="text-[13px] font-bold leading-snug text-ink">{entry.de}</p>
+        <div className="flex items-start gap-1.5">
+          {entry.important && <Star className="mt-0.5 h-3 w-3 shrink-0 fill-current text-amber" />}
+          <p className="text-[13px] font-bold leading-snug text-ink">{entry.de}</p>
+        </div>
         <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{entry.en}</p>
         {entry.note && <p className="mt-1 text-[10.5px] leading-relaxed text-ink-soft/80">{entry.note}</p>}
       </div>
@@ -124,9 +131,15 @@ export function Vocabulary() {
         </label>
       </div>
 
-      <p className="mt-3 text-[10.5px] font-medium text-ink-soft">
-        {visiblePhrases} of {totalPhrases} phrases
-      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-[10.5px] font-medium text-ink-soft">
+        <span>
+          {visiblePhrases} of {totalPhrases} phrases
+        </span>
+        <span className="inline-flex items-center gap-1 text-navy">
+          <Star className="h-3 w-3 fill-current text-amber" />
+          Important
+        </span>
+      </div>
 
       {visibleSections.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-line bg-card p-8 text-center">

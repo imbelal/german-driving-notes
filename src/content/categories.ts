@@ -65,7 +65,7 @@ export const categories: Category[] = [
     id: 'parking',
     title: 'Parking',
     shortTitle: 'Parking',
-    description: 'Parallel parking, hill parking and where stopping is forbidden.',
+    description: 'Reversing around a corner, parallel, forward and reverse bay parking, hill parking and where stopping is forbidden.',
   },
   {
     id: 'safety',

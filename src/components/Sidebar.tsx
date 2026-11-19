@@ -3,10 +3,12 @@ import {
   BookOpenCheck,
   Brain,
   ChevronRight,
+  ClipboardCheck,
   Home,
   Languages,
   Lightbulb,
   ListChecks,
+  MapPin,
   Scale,
   Search,
   Signpost,
@@ -189,6 +191,16 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               Driving tips
             </NavLink>
             <NavLink
+              to="/mainz-guide"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${linkBase} ${isActive ? 'bg-navy text-white' : 'text-ink-soft hover:bg-paper hover:text-ink'}`
+              }
+            >
+              <MapPin className="h-4 w-4" />
+              Mainz guide
+            </NavLink>
+            <NavLink
               to="/quiz"
               onClick={onClose}
               className={({ isActive }) =>
@@ -197,6 +209,16 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             >
               <Brain className="h-4 w-4" />
               Quiz
+            </NavLink>
+            <NavLink
+              to="/mock-test"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${linkBase} ${isActive ? 'bg-navy text-white' : 'text-ink-soft hover:bg-paper hover:text-ink'}`
+              }
+            >
+              <ClipboardCheck className="h-4 w-4" />
+              Mock test
             </NavLink>
             <NavLink
               to="/mistakes"

@@ -578,6 +578,151 @@ export const manoeuvreScenarios: Scenario[] = [
     tags: ['parking', 'parallel parking', 'Einparken', 'reversing'],
   },
   {
+    id: 'right-reverse-corner',
+    category: 'parking',
+    title: 'Reversing around a right corner',
+    germanTerm: 'Fahren nach rechts rückwärts',
+    summary:
+      'A standard Grundfahraufgabe: drive past the corner, stop, then reverse around it to the right while keeping close to the kerb and watching for traffic.',
+    keyRule:
+      'Stop just past the corner, reverse slowly, keep the car close to the kerb and check all around before and during the manoeuvre.',
+    diagram: 'right-reverse-corner',
+    difficulty: 3,
+    steps: [
+      {
+        title: 'Drive past the corner',
+        detail:
+          'Signal right and drive slowly past the side road. Stop just beyond the corner so you have room to reverse into it.',
+      },
+      {
+        title: 'Prepare to reverse',
+        detail:
+          'Select reverse, check both mirrors, the rear window and the blind spot. Look for pedestrians, cyclists and traffic on the main road.',
+      },
+      {
+        title: 'Reverse around the corner',
+        detail:
+          'Reverse slowly and steer right. Keep the rear of the car close to the kerb and watch the right rear corner in the mirror.',
+      },
+      {
+        title: 'Straighten and secure',
+        detail:
+          'Straighten the car in the side road, stop without touching the kerb and secure the car with P and the parking brake.',
+      },
+    ],
+    mistakes: [
+      'Stopping too far before the corner, leaving no room to reverse.',
+      'Swinging too wide and hitting the kerb or the opposite side.',
+      'Reversing without checking the blind spot and oncoming traffic.',
+    ],
+    examTips: [
+      'Reverse slowly and use small steering corrections. The examiner wants control, not speed.',
+      'If the car gets too close to the kerb, stop, pull forward and correct. Kerb contact is a fault.',
+      'Say your observations out loud if it helps: mirrors, blind spot, rear corner.',
+    ],
+    rules: [
+      'When reversing, you must check all around and give way to other road users.',
+      'Keep the car close to the kerb but never touch it.',
+    ],
+    tags: ['parking', 'reversing', 'Grundfahraufgabe', 'Fahren nach rechts rückwärts'],
+  },
+  {
+    id: 'forward-bay-parking',
+    category: 'parking',
+    title: 'Forward parking into a bay',
+    germanTerm: 'Vorwärts einparken',
+    summary:
+      'Forward parking is the easier way into a perpendicular or angled bay: line up, drive in slowly and keep the front corners clear.',
+    keyRule:
+      'Signal early, line up with the bay, drive in slowly and stop inside the markings. Reverse out carefully when you leave.',
+    diagram: 'forward-bay-parking',
+    difficulty: 2,
+    steps: [
+      {
+        title: 'Choose and approach',
+        detail:
+          'Pick a bay with enough space. Indicate early, reduce speed and approach at a shallow angle so the car can enter without cutting the corner.',
+      },
+      {
+        title: 'Line up',
+        detail:
+          'Keep enough distance from the cars beside the bay. Check the mirrors, the bay markings and the front corners before turning in.',
+      },
+      {
+        title: 'Drive in',
+        detail:
+          'Drive forward slowly and steer into the bay. Watch the front bumper and the cars on both sides; stop before the kerb or wheel stop.',
+      },
+      {
+        title: 'Stop and secure',
+        detail:
+          'Stop inside the markings, select P or the correct gear, apply the parking brake and switch off the engine. Check the doors before opening them.',
+      },
+    ],
+    mistakes: [
+      'Approaching too fast or too wide and cutting the corner.',
+      'Hitting the kerb or the car beside the bay.',
+      'Forgetting to signal or to check for traffic when leaving.',
+    ],
+    examTips: [
+      'Forward parking is easier, but you must still reverse out safely. Check the rear and the blind spot before moving.',
+      'Use the bay lines and your mirrors as reference points. Stop if you are unsure and correct your position.',
+    ],
+    rules: [
+      'Park only inside marked bays and do not block access or fire lanes.',
+      'When reversing out of a bay, give way to traffic and pedestrians.',
+    ],
+    tags: ['parking', 'forward parking', 'Vorwärts einparken', 'bay parking'],
+  },
+  {
+    id: 'reverse-bay-parking',
+    category: 'parking',
+    title: 'Reverse parking into a bay',
+    germanTerm: 'Rückwärts einparken',
+    summary:
+      'Reverse parking into a bay gives you a safer view when leaving. Drive past the bay, stop, then reverse in slowly with all-round observation.',
+    keyRule:
+      'Drive past the bay, stop beyond it, reverse slowly with the mirrors and rear corners in view, and straighten inside the markings.',
+    diagram: 'reverse-bay-parking',
+    difficulty: 3,
+    steps: [
+      {
+        title: 'Drive past the bay',
+        detail:
+          'Signal early and drive slowly past the bay. Stop when the rear of your car is about one bay width beyond the space you want.',
+      },
+      {
+        title: 'Check before reversing',
+        detail:
+          'Select R, check both mirrors, the rear window and the blind spot. Look for pedestrians, cyclists and other cars before moving.',
+      },
+      {
+        title: 'Reverse into the bay',
+        detail:
+          'Reverse slowly and steer into the bay. Watch the rear corners and the cars on both sides; correct early if the angle is wrong.',
+      },
+      {
+        title: 'Straighten and secure',
+        detail:
+          'Straighten the wheels, stop inside the markings and secure the car with P and the parking brake. Check the doors before opening them.',
+      },
+    ],
+    mistakes: [
+      'Starting the reverse too early or too late.',
+      'Reversing without a full check around the car.',
+      'Hitting the kerb or the cars beside the bay.',
+    ],
+    examTips: [
+      'Reverse slowly. Small steering corrections are easier to control than one large movement.',
+      'If you cannot see the space clearly, stop and start again. Exiting the bay forwards is safer.',
+    ],
+    rules: [
+      'When reversing, you must check all around and give way to other road users.',
+      'Park only inside marked bays and keep entrances and fire lanes clear.',
+    ],
+    tags: ['parking', 'reverse parking', 'Rückwärts einparken', 'bay parking'],
+  },
+  {
     id: 'hill-parking',
     category: 'parking',
     title: 'Parking on a hill',

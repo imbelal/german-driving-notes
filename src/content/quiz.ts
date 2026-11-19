@@ -1,8 +1,21 @@
 import type { QuizVisualId } from '../components/diagrams/quiz/QuizVisuals'
 import { signs } from './signs'
+import { technicalSections } from './technicalQuestions'
+import type { TechnicalQuestion } from './technicalQuestions'
+import { survivalPhrases, vocabSections } from './vocabulary'
+import type { VocabEntry } from './vocabulary'
 
-export type QuizMode = 'mixed' | 'rules' | 'signs' | 'visual'
-export type QuizTopic = 'priority' | 'turns' | 'autobahn' | 'safety' | 'manoeuvres' | 'rules' | 'signs'
+export type QuizMode = 'mixed' | 'rules' | 'signs' | 'visual' | 'vocab' | 'technical'
+export type QuizTopic =
+  | 'priority'
+  | 'turns'
+  | 'autobahn'
+  | 'safety'
+  | 'manoeuvres'
+  | 'rules'
+  | 'signs'
+  | 'vocab'
+  | 'technical'
 
 export interface QuizQuestion {
   id: string
@@ -23,6 +36,8 @@ export const quizModeLabels: Record<QuizMode, string> = {
   rules: 'Road rules',
   signs: 'Traffic signs',
   visual: 'Visual situations',
+  vocab: 'Vocabulary',
+  technical: 'Technical questions',
 }
 
 export const manualQuestions: QuizQuestion[] = [
@@ -458,6 +473,36 @@ export const manualQuestions: QuizQuestion[] = [
     scenarioId: 'parallel-parking',
   },
   {
+    id: 'manoeuvre-right-reverse',
+    topic: 'manoeuvres',
+    prompt: 'Reversing around a right corner: what should you do first?',
+    options: [
+      'Drive past the corner and stop just beyond it',
+      'Start reversing before the corner',
+      'Turn the wheel left and accelerate',
+      'Stop in the middle of the junction',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Drive past the corner, stop just beyond it, then reverse slowly around it while checking all around and keeping close to the kerb.',
+    scenarioId: 'right-reverse-corner',
+  },
+  {
+    id: 'manoeuvre-reverse-bay',
+    topic: 'manoeuvres',
+    prompt: 'Why is reverse parking into a bay useful?',
+    options: [
+      'You can drive out forwards with a better view',
+      'It is always required by law',
+      'It is faster than forward parking',
+      'It means you do not need to indicate',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Reversing into the bay lets you leave forwards, giving you a better view of traffic, cyclists and pedestrians.',
+    scenarioId: 'reverse-bay-parking',
+  },
+  {
     id: 'manoeuvre-right-red',
     topic: 'manoeuvres',
     prompt: 'Green arrow at a red light: what must you do before turning right?',
@@ -781,7 +826,96 @@ function buildSignQuestion(sign: (typeof signs)[number]): QuizQuestion {
   }
 }
 
+function buildVocabQuestion(entry: VocabEntry, pool: VocabEntry[], reverse: boolean): QuizQuestion {
+  const correct = reverse ? entry.de : entry.en
+  const candidates = shuffle(
+    pool
+      .filter((item) => (reverse ? item.de : item.en) !== correct)
+      .map((item) => (reverse ? item.de : item.en)),
+  )
+  const distractors: string[] = []
+  for (const candidate of candidates) {
+    if (candidate !== correct && !distractors.includes(candidate)) distractors.push(candidate)
+    if (distractors.length === 3) break
+  }
+  const options = shuffle([correct, ...distractors])
+  return {
+    id: `vocab-${reverse ? 'en-de' : 'de-en'}-${entry.de}`,
+    topic: 'vocab',
+    prompt: reverse
+      ? `Which German phrase means “${entry.en}”?`
+      : `What does “${entry.de}” mean?`,
+    options,
+    correctIndex: options.indexOf(correct),
+    explanation: `${entry.de} = ${entry.en}.`,
+    link: '/vocabulary',
+    linkLabel: 'Review vocabulary',
+  }
+}
+
+export const vocabQuizEntries: VocabEntry[] = Array.from(
+  new Map(
+    [...survivalPhrases, ...vocabSections.flatMap((section) => section.entries)].map((entry) => [
+      entry.de,
+      entry,
+    ]),
+  ).values(),
+)
+
+export function buildVocabQuestions(selected: VocabEntry[]): QuizQuestion[] {
+  return selected.map((entry, index) => buildVocabQuestion(entry, vocabQuizEntries, index % 2 === 1))
+}
+
+function buildVocabQuiz(count: number): QuizQuestion[] {
+  return buildVocabQuestions(shuffle(vocabQuizEntries).slice(0, count))
+}
+
+export const technicalQuizEntries: TechnicalQuestion[] = Array.from(
+  new Map(
+    technicalSections.flatMap((section) => section.items).map((item) => [item.id, item]),
+  ).values(),
+)
+
+function buildTechnicalQuestion(item: TechnicalQuestion): QuizQuestion {
+  const correct = item.answerEn
+  const candidates = shuffle(
+    technicalQuizEntries.filter((entry) => entry.id !== item.id).map((entry) => entry.answerEn),
+  )
+  const distractors: string[] = []
+  for (const candidate of candidates) {
+    if (candidate !== correct && !distractors.includes(candidate)) distractors.push(candidate)
+    if (distractors.length === 3) break
+  }
+  const options = shuffle([correct, ...distractors])
+  return {
+    id: `technical-${item.id}`,
+    topic: 'technical',
+    prompt: `${item.questionDe}\n${item.questionEn}`,
+    options,
+    correctIndex: options.indexOf(correct),
+    explanation: `${item.answerDe} — ${item.answerEn}`,
+    link: '/technical-questions',
+    linkLabel: 'Review technical questions',
+  }
+}
+
+export function buildTechnicalQuestions(selected: TechnicalQuestion[]): QuizQuestion[] {
+  return selected.map(buildTechnicalQuestion)
+}
+
+function buildTechnicalQuiz(count: number): QuizQuestion[] {
+  return buildTechnicalQuestions(shuffle(technicalQuizEntries).slice(0, count))
+}
+
 export function buildQuiz(mode: QuizMode, count = 10): QuizQuestion[] {
+  if (mode === 'vocab') {
+    return buildVocabQuiz(count)
+  }
+
+  if (mode === 'technical') {
+    return buildTechnicalQuiz(count)
+  }
+
   if (mode === 'visual') {
     return shuffle(visualQuestions)
       .slice(0, count)

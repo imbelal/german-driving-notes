@@ -161,7 +161,7 @@ export const drivingMistakes: DrivingMistake[] = [
       'If the angle is wrong, pull forward and correct instead of forcing the car in.',
       'Finish with the parking brake, correct gear and wheels turned the right way on a slope.',
     ],
-    related: ['parallel-parking', 'hill-parking', 'cockpit-drill'],
+    related: ['parallel-parking', 'right-reverse-corner', 'hill-parking', 'cockpit-drill'],
   },
   {
     id: 'signals-and-lights',

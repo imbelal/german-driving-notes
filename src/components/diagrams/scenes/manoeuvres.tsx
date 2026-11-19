@@ -11,7 +11,7 @@ import {
   Sign,
   WarningTriangle,
 } from '../primitives'
-import { RoundaboutBase, UrbanRoad } from '../roads'
+import { RoundaboutBase, TJunction, UrbanRoad } from '../roads'
 
 export function UTurnDiagram() {
   return (
@@ -303,6 +303,100 @@ export function ParallelParkingDiagram() {
         <Label x={600} y={490} text="Reverse at about 45°" />
         <Label x={640} y={250} text="Check the blind spot" tone="amber" />
       </UrbanRoad>
+    </RoadCanvas>
+  )
+}
+
+export function RightReverseCornerDiagram() {
+  return (
+    <RoadCanvas
+      title="Reversing around a right corner from a side road into the main road"
+      label="Right reverse around a corner diagram"
+    >
+      <TJunction crosswalk={false}>
+        <Car x={570} y={325} rotate={90} color={C.ego} dark={C.egoDark} label="Start" indicator="right" />
+        <PathArrow d="M570 325 L500 325 Q450 325 430 370 L400 430 L400 470" color={C.amber} dashed />
+        <Car x={400} y={470} rotate={180} color={C.ego} dark={C.egoDark} ghost label="Final" />
+        <Car x={650} y={235} rotate={-90} color={C.other} label="Traffic" />
+        <Marker x={570} y={325} n={1} />
+        <Marker x={455} y={325} n={2} />
+        <Marker x={400} y={470} n={3} tone="green" />
+        <Label x={620} y={390} text="Stop just past the corner" />
+        <Label x={180} y={430} text="Reverse slowly" />
+        <Label x={250} y={520} text="Keep close to the kerb" />
+        <Label x={650} y={470} text="Check traffic both ways" tone="red" />
+      </TJunction>
+    </RoadCanvas>
+  )
+}
+
+export function ForwardBayParkingDiagram() {
+  return (
+    <RoadCanvas
+      title="Driving forward into a perpendicular parking bay"
+      label="Forward bay parking diagram"
+    >
+      <rect x="0" y="0" width="800" height="560" fill={C.asphalt} />
+      <rect x="0" y="0" width="800" height="56" fill={C.sidewalk} />
+      <rect x="0" y="438" width="800" height="122" fill={C.sidewalk} />
+      <line x1="0" y1="438" x2="800" y2="438" stroke={C.line} strokeWidth="3" opacity="0.7" />
+      {[40, 160, 280, 400, 520, 640, 760].map((x) => (
+        <line key={x} x1={x} y1="56" x2={x} y2="250" stroke={C.line} strokeWidth="2.5" opacity="0.8" />
+      ))}
+      <line x1="40" y1="56" x2="760" y2="56" stroke={C.line} strokeWidth="2.5" opacity="0.6" />
+      <line x1="40" y1="250" x2="760" y2="250" stroke={C.line} strokeWidth="3" opacity="0.85" />
+
+      <Car x={100} y={150} rotate={0} color={C.other} />
+      <Car x={580} y={150} rotate={0} color={C.other} />
+      <Car x={180} y={340} rotate={90} color={C.ego} dark={C.egoDark} label="You" indicator="right" />
+      <PathArrow d="M225 340 L270 340 Q310 340 325 305 L340 250" color={C.path} dashed />
+      <Car x={340} y={150} rotate={0} color={C.ego} dark={C.egoDark} ghost label="Final" />
+
+      <Marker x={180} y={340} n={1} />
+      <Marker x={300} y={320} n={2} />
+      <Marker x={340} y={150} n={3} tone="green" />
+      <Label x={620} y={320} text="Signal early and line up" />
+      <Label x={620} y={365} text="Watch the front corners" tone="amber" />
+      <Label x={220} y={500} text="Approach slowly" />
+      <Label x={400} y={500} text="Stop inside the markings" tone="green" />
+      <Label x={640} y={430} text="Reverse out carefully when leaving" tone="amber" />
+    </RoadCanvas>
+  )
+}
+
+export function ReverseBayParkingDiagram() {
+  return (
+    <RoadCanvas
+      title="Reversing into a perpendicular parking bay after driving past it"
+      label="Reverse bay parking diagram"
+    >
+      <rect x="0" y="0" width="800" height="560" fill={C.asphalt} />
+      <rect x="0" y="0" width="800" height="56" fill={C.sidewalk} />
+      <rect x="0" y="438" width="800" height="122" fill={C.sidewalk} />
+      <line x1="0" y1="438" x2="800" y2="438" stroke={C.line} strokeWidth="3" opacity="0.7" />
+      {[40, 160, 280, 400, 520, 640, 760].map((x) => (
+        <line key={x} x1={x} y1="56" x2={x} y2="250" stroke={C.line} strokeWidth="2.5" opacity="0.8" />
+      ))}
+      <line x1="40" y1="56" x2="760" y2="56" stroke={C.line} strokeWidth="2.5" opacity="0.6" />
+      <line x1="40" y1="250" x2="760" y2="250" stroke={C.line} strokeWidth="3" opacity="0.85" />
+
+      <Car x={100} y={150} rotate={0} color={C.other} />
+      <Car x={580} y={150} rotate={0} color={C.other} />
+      <Car x={140} y={340} rotate={90} color={C.ego} dark={C.egoDark} label="You" indicator="right" />
+      <PathArrow d="M185 340 L500 340" color={C.path} dashed />
+      <Car x={500} y={340} rotate={90} color={C.ego} dark={C.egoDark} ghost label="Stop" />
+      <PathArrow d="M500 340 Q445 330 410 300 L340 250" color={C.amber} dashed />
+      <Car x={340} y={150} rotate={180} color={C.ego} dark={C.egoDark} ghost label="Final" />
+
+      <Marker x={140} y={340} n={1} />
+      <Marker x={500} y={340} n={2} />
+      <Marker x={425} y={305} n={3} />
+      <Marker x={340} y={150} n={4} tone="green" />
+      <Label x={620} y={320} text="Drive past the bay" />
+      <Label x={620} y={365} text="Stop beyond the bay" tone="amber" />
+      <Label x={210} y={500} text="Reverse slowly" />
+      <Label x={540} y={500} text="Watch the rear corners" tone="amber" />
+      <Label x={640} y={430} text="Reverse in, leave forwards" tone="green" />
     </RoadCanvas>
   )
 }
