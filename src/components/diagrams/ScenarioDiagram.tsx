@@ -5,6 +5,7 @@ import {
   LaneChangeDiagram,
   LanePositionDiagram,
   MotorwayLaneChangeDiagram,
+  OneWayStreetDiagram,
 } from './scenes/basics'
 import {
   BlockedJunctionDiagram,
@@ -41,6 +42,7 @@ import {
   RoundaboutDiagram,
   RoundaboutMultiDiagram,
   SchoolBusDiagram,
+  ThirtyZoneDiagram,
   ThreePointDiagram,
   UTurnDiagram,
   WinterDiagram,
@@ -57,6 +59,7 @@ const diagrams: Record<string, ComponentType> = {
   cockpit: CockpitDiagram,
   'blind-spot': BlindSpotDiagram,
   'lane-position': LanePositionDiagram,
+  'one-way-street': OneWayStreetDiagram,
   'lane-change': LaneChangeDiagram,
   'motorway-lane-change': MotorwayLaneChangeDiagram,
   'right-before-left': RightBeforeLeftDiagram,
@@ -91,6 +94,7 @@ const diagrams: Record<string, ComponentType> = {
   'forward-bay-parking': ForwardBayParkingDiagram,
   'reverse-bay-parking': ReverseBayParkingDiagram,
   'hill-parking': HillParkingDiagram,
+  'speed-30-zone': ThirtyZoneDiagram,
   crosswalk: CrosswalkDiagram,
   'school-bus': SchoolBusDiagram,
   winter: WinterDiagram,

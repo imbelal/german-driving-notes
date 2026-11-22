@@ -423,6 +423,46 @@ export const manualQuestions: QuizQuestion[] = [
     linkLabel: 'Open rules and numbers',
   },
   {
+    id: 'rules-one-way-direction',
+    topic: 'rules',
+    prompt: 'You see a one-way street sign. Which direction may you drive?',
+    options: [
+      'Only in the direction of the arrow',
+      'Either direction if the road is empty',
+      'Against the arrow if you are turning left',
+      'Only if a car is ahead of you',
+    ],
+    correctIndex: 0,
+    explanation:
+      'A one-way street may only be used in the direction shown by the sign. Do not enter against the arrow.',
+    scenarioId: 'one-way-street',
+  },
+  {
+    id: 'rules-one-way-rad-frei',
+    topic: 'rules',
+    prompt: 'What can “Rad frei” mean on a one-way street?',
+    options: [
+      'Cyclists may ride against the one-way direction',
+      'Cars may park on the pavement',
+      'The street becomes a pedestrian zone',
+      'Cyclists must walk',
+    ],
+    correctIndex: 0,
+    explanation:
+      '“Rad frei” can allow cyclists to use the street against the direction. Check both sides before turning.',
+    scenarioId: 'one-way-street',
+  },
+  {
+    id: 'rules-30-zone-speed',
+    topic: 'rules',
+    prompt: 'What is the maximum speed in a Tempo-30-Zone?',
+    options: ['30 km/h', '50 km/h', '20 km/h', 'Walking pace'],
+    correctIndex: 0,
+    explanation:
+      'The Tempo-30 sign sets a maximum of 30 km/h for the whole zone until it ends or another limit appears.',
+    scenarioId: 'speed-30-zone',
+  },
+  {
     id: 'manoeuvre-emergency',
     topic: 'manoeuvres',
     prompt: 'Correct emergency braking in a car with ABS?',

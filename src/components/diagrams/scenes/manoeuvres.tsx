@@ -448,6 +448,27 @@ export function HillParkingDiagram() {
   )
 }
 
+export function ThirtyZoneDiagram() {
+  return (
+    <RoadCanvas
+      title="Tempo-30 zone with a speed-limit sign, traffic calming and children near the road"
+      label="30 km/h zone diagram"
+    >
+      <UrbanRoad lanesEast={1} lanesWest={1} centerY={280}>
+        <Sign x={120} y={130} type="speed-30" size={46} />
+        <rect x={350} y={190} width={80} height={180} rx={6} fill={C.amber} opacity={0.35} />
+        <Pedestrian x={590} y={225} scale={1.1} />
+        <Cyclist x={640} y={350} rotate={-90} />
+        <Car x={230} y={325} rotate={90} color={C.ego} dark={C.egoDark} label="You" />
+        <Label x={400} y={80} text="30 km/h maximum" tone="green" />
+        <Label x={390} y={430} text="Traffic calming and children" tone="amber" />
+        <Label x={590} y={160} text="Watch between parked cars" />
+        <Label x={400} y={500} text="Right before left often applies" tone="navy" />
+      </UrbanRoad>
+    </RoadCanvas>
+  )
+}
+
 export function CrosswalkDiagram() {
   return (
     <RoadCanvas

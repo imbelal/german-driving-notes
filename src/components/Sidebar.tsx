@@ -1,9 +1,12 @@
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpenCheck,
   Brain,
   ChevronRight,
   ClipboardCheck,
+  Gauge,
+  GitMerge,
   Home,
   Languages,
   Lightbulb,
@@ -174,6 +177,42 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                 </NavLink>
               )
             })}
+          </div>
+
+          <p className="px-3 pb-2 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft/80">
+            Quick rules
+          </p>
+          <div className="space-y-0.5">
+            <NavLink
+              to="/scenario/right-before-left"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${linkBase} ${isActive ? 'bg-navy text-white' : 'text-ink-soft hover:bg-paper hover:text-ink'}`
+              }
+            >
+              <GitMerge className="h-4 w-4" />
+              Right before left
+            </NavLink>
+            <NavLink
+              to="/scenario/speed-30-zone"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${linkBase} ${isActive ? 'bg-navy text-white' : 'text-ink-soft hover:bg-paper hover:text-ink'}`
+              }
+            >
+              <Gauge className="h-4 w-4" />
+              30 zone
+            </NavLink>
+            <NavLink
+              to="/scenario/one-way-street"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `${linkBase} ${isActive ? 'bg-navy text-white' : 'text-ink-soft hover:bg-paper hover:text-ink'}`
+              }
+            >
+              <ArrowRight className="h-4 w-4" />
+              Einbahnstraße
+            </NavLink>
           </div>
 
           <p className="px-3 pb-2 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft/80">

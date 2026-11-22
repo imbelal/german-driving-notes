@@ -771,6 +771,102 @@ export const manoeuvreScenarios: Scenario[] = [
     tags: ['parking', 'hill', 'handbrake', 'Parken am Berg'],
   },
   {
+    id: 'one-way-street',
+    category: 'basics',
+    title: 'One-way streets',
+    germanTerm: 'Einbahnstraße',
+    summary:
+      'A one-way street carries traffic in one direction. Read the sign before entering, choose your lane early and watch for cyclists allowed against the direction.',
+    keyRule:
+      'Only enter in the direction of the arrow. Use the correct lane for your turn and give cyclists space if “Rad frei” allows them against the flow.',
+    diagram: 'one-way-street',
+    difficulty: 2,
+    steps: [
+      {
+        title: 'Read the sign',
+        detail:
+          'The blue one-way sign with a white arrow shows the permitted direction. Do not enter against it, even if the road looks empty.',
+      },
+      {
+        title: 'Choose your lane',
+        detail:
+          'In a multi-lane one-way street, move into the lane for your next turn early. Check the mirrors and blind spot before changing lane.',
+      },
+      {
+        title: 'Watch for cyclists',
+        detail:
+          'A “Rad frei” sign can allow cyclists to ride against the direction. Check both sides before turning across the road.',
+      },
+      {
+        title: 'Turn and exit',
+        detail:
+          'Signal, check the mirror and blind spot, and turn into the correct lane of the road you are entering.',
+      },
+    ],
+    mistakes: [
+      'Entering against the one-way direction.',
+      'Choosing the wrong lane too late before a turn.',
+      'Forgetting cyclists who are allowed to ride against the direction.',
+    ],
+    examTips: [
+      'If you are unsure, stop before entering and read the sign and road markings.',
+      'Look for “Rad frei” and expect cyclists from both directions at junctions.',
+    ],
+    rules: [
+      'One-way streets may only be used in the direction shown by the sign.',
+      'Cyclists may be allowed against the direction only where a sign permits it.',
+    ],
+    tags: ['one-way', 'Einbahnstraße', 'lane position', 'cyclists'],
+  },
+  {
+    id: 'speed-30-zone',
+    category: 'safety',
+    title: '30 km/h zones',
+    germanTerm: 'Tempo-30-Zone',
+    summary:
+      'A 30 zone lowers the limit to 30 km/h, usually in residential areas. Expect children, cyclists, parked cars and right-before-left junctions.',
+    keyRule:
+      'Slow down before the sign, keep to 30 km/h and watch for children, cyclists and cars emerging from side roads.',
+    diagram: 'speed-30-zone',
+    difficulty: 2,
+    steps: [
+      {
+        title: 'Spot the sign',
+        detail:
+          'The 30 sign starts the zone. Adjust your speed before you pass it, not after it.',
+      },
+      {
+        title: 'Drive at 30',
+        detail:
+          'Keep a steady 30 km/h and check the speedometer in short glances. Do not creep over the limit.',
+      },
+      {
+        title: 'Scan for hazards',
+        detail:
+          'Look for children, cyclists, parked cars and side roads. Right-before-left often applies at unsigned junctions.',
+      },
+      {
+        title: 'Keep space',
+        detail:
+          'Leave room for doors opening, pedestrians and cyclists. Slow down rather than squeezing past.',
+      },
+    ],
+    mistakes: [
+      'Missing the 30 sign and carrying too much speed into the zone.',
+      'Watching the speedometer instead of the road.',
+      'Ignoring right-before-left in residential streets.',
+    ],
+    examTips: [
+      'Say the limit out loud when you see the sign: “Tempo 30”.',
+      'Look far ahead for children and cyclists between parked cars.',
+    ],
+    rules: [
+      'The sign sets the maximum speed for the whole zone until it ends or another limit appears.',
+      'Right-before-left applies at unsigned junctions unless signs or markings say otherwise.',
+    ],
+    tags: ['30 zone', 'Tempo-30-Zone', 'speed', 'children', 'residential'],
+  },
+  {
     id: 'crosswalk-pedestrians',
     category: 'safety',
     title: 'Pedestrian crossings and zebra crossings',

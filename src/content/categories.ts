@@ -5,7 +5,7 @@ export const categories: Category[] = [
     id: 'basics',
     title: 'Driving Basics',
     shortTitle: 'Basics',
-    description: 'Seating, mirrors, blind spots and holding a safe lane position.',
+    description: 'Seating, mirrors, blind spots, one-way streets and holding a safe lane position.',
   },
   {
     id: 'lane-changes',
@@ -71,7 +71,7 @@ export const categories: Category[] = [
     id: 'safety',
     title: 'Safety & Special Traffic',
     shortTitle: 'Safety',
-    description: 'School buses, winter conditions and vulnerable road users.',
+    description: '30 zones, school buses, winter conditions and vulnerable road users.',
   },
 ]
 

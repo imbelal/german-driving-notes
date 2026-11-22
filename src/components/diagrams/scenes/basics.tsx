@@ -1,4 +1,4 @@
-import { C, Car, Cyclist, Label, Marker, PathArrow, RoadCanvas } from '../primitives'
+import { C, Car, Cyclist, Label, Marker, PathArrow, RoadCanvas, Sign } from '../primitives'
 import { UrbanRoad } from '../roads'
 
 export function CockpitDiagram() {
@@ -99,6 +99,26 @@ export function LaneChangeDiagram() {
         <Marker x={300} y={300} n={3} tone="red" />
         <Label x={290} y={380} text="Mirror → signal → shoulder" />
         <Label x={660} y={390} text="Keep speed steady" />
+      </UrbanRoad>
+    </RoadCanvas>
+  )
+}
+
+export function OneWayStreetDiagram() {
+  return (
+    <RoadCanvas
+      title="Two-lane one-way street with a one-way sign and a cyclist allowed against the direction"
+      label="One-way street diagram"
+    >
+      <UrbanRoad oneWay lanesEast={2} centerY={280}>
+        <Sign x={120} y={130} type="one-way" size={46} />
+        <Car x={300} y={235} rotate={90} color={C.other} />
+        <Car x={520} y={325} rotate={90} color={C.ego} dark={C.egoDark} label="You" />
+        <Cyclist x={620} y={235} rotate={-90} />
+        <Label x={400} y={80} text="One-way: traffic flows in one direction" />
+        <Label x={620} y={170} text="Cyclists may be allowed against the direction" tone="amber" />
+        <Label x={300} y={430} text="Check the sign before entering" />
+        <Label x={560} y={470} text="Choose your lane for the next turn early" />
       </UrbanRoad>
     </RoadCanvas>
   )
