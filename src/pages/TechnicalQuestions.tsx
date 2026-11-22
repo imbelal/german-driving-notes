@@ -5,6 +5,7 @@ import { SpeakButton } from '../components/SpeakButton'
 import { VoiceControl } from '../components/VoiceControl'
 import { AutomaticCockpit } from '../components/diagrams/technical/AutomaticCockpit'
 import { technicalSections } from '../content/technicalQuestions'
+import type { TechnicalSection } from '../content/technicalQuestions'
 import { useGermanVoice } from '../hooks/useGermanVoice'
 
 export function TechnicalQuestions() {
@@ -13,8 +14,22 @@ export function TechnicalQuestions() {
   const { voices, voicesReady, voiceName, setVoiceName, selectedVoice } = useGermanVoice()
 
   const search = query.trim().toLowerCase()
-  const visibleSections = technicalSections
-    .filter((section) => activeSection === 'all' || section.id === activeSection)
+  const top15Questions = technicalSections
+    .flatMap((section) => section.items)
+    .filter((item) => item.top15)
+  const top15Section: TechnicalSection = {
+    id: 'top15',
+    title: 'Top 15 important questions',
+    description:
+      'The 15 questions from a common pre-drive walkthrough video: lights, tyres, fluids, brakes, bonnet and wipers. Short German answers and English translations.',
+    items: top15Questions,
+  }
+  const sourceSections = activeSection === 'top15' ? [top15Section] : technicalSections
+  const visibleSections = sourceSections
+    .filter(
+      (section) =>
+        activeSection === 'all' || activeSection === 'top15' || section.id === activeSection,
+    )
     .map((section) => ({
       ...section,
       items: section.items.filter((item) =>
@@ -41,7 +56,8 @@ export function TechnicalQuestions() {
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft">
         Before or during the drive, the examiner may ask you to show or explain something on the car.
         These are common questions, with a German model answer and an English translation. Point to
-        the part, explain what you are checking and mention the safe action.
+        the part, explain what you are checking and mention the safe action. Use the Top 15 filter
+        for the questions examiners ask most often.
       </p>
 
       <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -62,6 +78,18 @@ export function TechnicalQuestions() {
 
       <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setActiveSection('top15')}
+            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+              activeSection === 'top15'
+                ? 'border-navy bg-navy text-white'
+                : 'border-line bg-card text-ink-soft hover:border-navy/30 hover:text-ink'
+            }`}
+          >
+            <Star className="h-3 w-3 fill-current text-amber" />
+            Top 15
+          </button>
           <button
             type="button"
             onClick={() => setActiveSection('all')}
@@ -105,7 +133,7 @@ export function TechnicalQuestions() {
         </span>
         <span className="inline-flex items-center gap-1 text-navy">
           <Star className="h-3 w-3 fill-current text-amber" />
-          Important question
+          Top 15 / important
         </span>
       </div>
 
@@ -148,7 +176,9 @@ export function TechnicalQuestions() {
                   <article
                     key={item.id}
                     className={`print-card flex flex-col rounded-2xl border bg-card p-4 sm:p-5 ${
-                      item.important ? 'border-amber/50 ring-1 ring-amber/20' : 'border-line'
+                      item.important || item.top15
+                        ? 'border-amber/50 ring-1 ring-amber/20'
+                        : 'border-line'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -163,12 +193,17 @@ export function TechnicalQuestions() {
                           >
                             {item.kind === 'show' ? 'Show me' : 'Tell me'}
                           </span>
-                          {item.important && (
+                          {item.top15 ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-navy px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+                              <Star className="h-2.5 w-2.5 fill-current text-amber" />
+                              Top 15
+                            </span>
+                          ) : item.important ? (
                             <span className="inline-flex items-center gap-1 rounded-full bg-amber-soft px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-navy">
                               <Star className="h-2.5 w-2.5 fill-current text-amber" />
                               Important
                             </span>
-                          )}
+                          ) : null}
                         </div>
                         <h3 className="mt-2 text-[14px] font-bold leading-snug text-ink">{item.questionDe}</h3>
                         <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{item.questionEn}</p>

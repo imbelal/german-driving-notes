@@ -7,6 +7,8 @@ import {
   Info,
   Leaf,
   MapPin,
+  Route,
+  Signpost,
   SquareParking,
   TramFront,
   Waves,
@@ -23,6 +25,9 @@ const sectionIcons: Record<string, LucideIcon> = {
   bridges: Waves,
   parking: SquareParking,
   environment: Leaf,
+  'tuv-area': Signpost,
+  route: Route,
+  practice: MapPin,
   'test-day': ClipboardCheck,
 }
 

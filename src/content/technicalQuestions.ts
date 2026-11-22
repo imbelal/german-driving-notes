@@ -2,6 +2,7 @@ export interface TechnicalQuestion {
   id: string
   kind: 'show' | 'tell'
   important?: boolean
+  top15?: boolean
   questionDe: string
   questionEn: string
   answerDe: string
@@ -91,6 +92,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'wipers-washer',
         kind: 'show',
+        top15: true,
         questionDe: 'Wie prüfen Sie die Scheibenwischer und die Waschanlage?',
         questionEn: 'How do you check the wipers and washer system?',
         answerDe:
@@ -108,6 +110,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'dipped-beam',
         kind: 'show',
+        top15: true,
         questionDe: 'Bitte schalten Sie das Abblendlicht ein.',
         questionEn: 'Turn on the dipped beam, please.',
         answerDe:
@@ -116,8 +119,18 @@ export const technicalSections: TechnicalSection[] = [
           'I turn the light switch to dipped beam. The blue main-beam indicator must not be on.',
       },
       {
+        id: 'hazard-on',
+        kind: 'show',
+        top15: true,
+        questionDe: 'Wie schalten Sie den Warnblinker ein?',
+        questionEn: 'How do you switch on the hazard warning lights?',
+        answerDe: 'Ich drücke den Warnblinkerschalter am Mitteltunnel. Alle Blinker blinken.',
+        answerEn: 'I press the hazard warning switch on the centre console. All indicators flash.',
+      },
+      {
         id: 'main-beam',
         kind: 'show',
+        top15: true,
         questionDe: 'Bitte schalten Sie das Fernlicht ein.',
         questionEn: 'Turn on the main beam, please.',
         answerDe:
@@ -126,8 +139,19 @@ export const technicalSections: TechnicalSection[] = [
           'I use main beam only when the road is clear and nobody is dazzled. I dip the lights early for oncoming traffic.',
       },
       {
+        id: 'front-fog',
+        kind: 'show',
+        top15: true,
+        questionDe: 'Wie schalten Sie die Nebelscheinwerfer ein?',
+        questionEn: 'How do you switch on the front fog lights?',
+        answerDe:
+          'Ich schalte das Abblendlicht ein und betätige den Schalter für die Nebelscheinwerfer.',
+        answerEn: 'I switch on the dipped beam and operate the front fog light switch.',
+      },
+      {
         id: 'rear-fog',
         kind: 'tell',
+        top15: true,
         questionDe: 'Wann benutzen Sie die Nebelschlussleuchte?',
         questionEn: 'When do you use the rear fog light?',
         answerDe:
@@ -136,14 +160,35 @@ export const technicalSections: TechnicalSection[] = [
           'The rear fog light may only be used when visibility is below 50 metres, not in normal rain.',
       },
       {
+        id: 'standlicht',
+        kind: 'show',
+        top15: true,
+        questionDe: 'Wie schalten Sie das Standlicht ein?',
+        questionEn: 'How do you switch on the parking lights?',
+        answerDe: 'Ich drehe den Lichtschalter auf Standlicht. Die grüne Kontrollleuchte leuchtet.',
+        answerEn: 'I turn the light switch to the parking-light position. The green indicator light comes on.',
+      },
+      {
         id: 'brake-lights',
         kind: 'show',
+        top15: true,
         questionDe: 'Wie prüfen Sie die Bremsleuchten?',
         questionEn: 'How do you check the brake lights?',
         answerDe:
           'Ich lasse die Bremsleuchten von einer zweiten Person prüfen oder nutze eine Spiegelung, zum Beispiel an einer Wand.',
         answerEn:
           'I have a second person check the brake lights or use a reflection, for example in a wall or window.',
+      },
+      {
+        id: 'number-plate-light',
+        kind: 'show',
+        top15: true,
+        questionDe: 'Wie prüfen Sie die Kennzeichenbeleuchtung?',
+        questionEn: 'How do you check the number-plate light?',
+        answerDe:
+          'Ich schalte das Licht ein und prüfe, ob die Lampen über dem Kennzeichen leuchten.',
+        answerEn:
+          'I switch on the lights and check that the lamps above the number plate are working.',
       },
       {
         id: 'indicators',
@@ -183,6 +228,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'tread-depth',
         kind: 'tell',
+        top15: true,
         questionDe: 'Wie viel Profiltiefe muss ein Reifen haben?',
         questionEn: 'What is the minimum tyre tread depth?',
         answerDe: 'Mindestens 1,6 Millimeter.',
@@ -258,6 +304,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'open-bonnet',
         kind: 'show',
+        top15: true,
         questionDe: 'Bitte öffnen Sie die Motorhaube.',
         questionEn: 'Open the bonnet, please.',
         answerDe:
@@ -268,6 +315,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'oil-level',
         kind: 'show',
+        top15: true,
         questionDe: 'Wie prüfen Sie den Ölstand?',
         questionEn: 'How do you check the oil level?',
         answerDe:
@@ -288,6 +336,7 @@ export const technicalSections: TechnicalSection[] = [
       {
         id: 'washer-fluid',
         kind: 'show',
+        top15: true,
         questionDe: 'Wie prüfen Sie die Scheibenwaschflüssigkeit?',
         questionEn: 'How do you check the washer fluid?',
         answerDe:
@@ -462,6 +511,7 @@ export const technicalSections: TechnicalSection[] = [
         id: 'hazard-switch',
         kind: 'show',
         important: true,
+        top15: true,
         questionDe: 'Wo ist der Warnblinker?',
         questionEn: 'Where is the hazard warning switch?',
         answerDe: 'Der Warnblinker ist am Mitteltunnel, neben dem Lautstärkeregler.',
@@ -525,6 +575,7 @@ export const technicalSections: TechnicalSection[] = [
         id: 'tyre-check',
         kind: 'tell',
         important: true,
+        top15: true,
         questionDe: 'Was prüfen Sie regelmäßig an den Reifen?',
         questionEn: 'What do you check regularly on the tyres?',
         answerDe:
