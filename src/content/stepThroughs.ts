@@ -140,6 +140,34 @@ export const stepThroughs: StepThroughLesson[] = [
       },
     ],
   },
+  {
+    scenarioId: 'forward-bay-parking',
+    title: 'Step through forward bay parking',
+    description: 'Approach past the first car, turn into the bay, reverse-correct and drive forward.',
+    visual: 'forward-bay-parking',
+    steps: [
+      {
+        title: 'Drive past the first car',
+        detail: 'Indicate right and move forward slowly until your driver’s shoulder aligns with the end of the first parked car.',
+      },
+      {
+        title: 'Turn full right',
+        detail: 'Turn the wheel fully right and move into the bay. Stop before your front corner reaches the second car.',
+      },
+      {
+        title: 'Reverse correction',
+        detail: 'Select reverse, check all around and turn full left. Reverse until the front of the car is aligned with the bay entrance.',
+      },
+      {
+        title: 'Drive forward',
+        detail: 'Select drive or first gear, steer straight and move forward into the bay.',
+      },
+      {
+        title: 'Finish parked',
+        detail: 'Straighten the car, stop before the far end, apply the parking brake and select the correct gear.',
+      },
+    ],
+  },
 ]
 
 export const stepThroughMap = Object.fromEntries(

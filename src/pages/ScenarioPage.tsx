@@ -21,6 +21,7 @@ import { useProgress } from '../hooks/useProgress'
 import { Difficulty, ScenarioCard } from '../components/ScenarioCard'
 import { DiagramLegend, ScenarioDiagram } from '../components/diagrams/ScenarioDiagram'
 import { StepThroughPlayer } from '../components/StepThroughPlayer'
+import { BayExitChoice } from '../components/BayExitChoice'
 
 export function ScenarioPage() {
   const { id } = useParams<{ id: string }>()
@@ -206,6 +207,8 @@ export function ScenarioPage() {
           <StepThroughPlayer key={stepThrough.scenarioId} lesson={stepThrough} />
         </div>
       )}
+
+      {scenario.id === 'forward-bay-parking' && <BayExitChoice />}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="print-card rounded-2xl border border-line bg-card p-5 sm:p-6">

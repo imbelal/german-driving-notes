@@ -330,40 +330,6 @@ export function RightReverseCornerDiagram() {
   )
 }
 
-export function ForwardBayParkingDiagram() {
-  return (
-    <RoadCanvas
-      title="Driving forward into a perpendicular parking bay"
-      label="Forward bay parking diagram"
-    >
-      <rect x="0" y="0" width="800" height="560" fill={C.asphalt} />
-      <rect x="0" y="0" width="800" height="56" fill={C.sidewalk} />
-      <rect x="0" y="438" width="800" height="122" fill={C.sidewalk} />
-      <line x1="0" y1="438" x2="800" y2="438" stroke={C.line} strokeWidth="3" opacity="0.7" />
-      {[40, 160, 280, 400, 520, 640, 760].map((x) => (
-        <line key={x} x1={x} y1="56" x2={x} y2="250" stroke={C.line} strokeWidth="2.5" opacity="0.8" />
-      ))}
-      <line x1="40" y1="56" x2="760" y2="56" stroke={C.line} strokeWidth="2.5" opacity="0.6" />
-      <line x1="40" y1="250" x2="760" y2="250" stroke={C.line} strokeWidth="3" opacity="0.85" />
-
-      <Car x={100} y={150} rotate={0} color={C.other} />
-      <Car x={580} y={150} rotate={0} color={C.other} />
-      <Car x={180} y={340} rotate={90} color={C.ego} dark={C.egoDark} label="You" indicator="right" />
-      <PathArrow d="M225 340 L270 340 Q310 340 325 305 L340 250" color={C.path} dashed />
-      <Car x={340} y={150} rotate={0} color={C.ego} dark={C.egoDark} ghost label="Final" />
-
-      <Marker x={180} y={340} n={1} />
-      <Marker x={300} y={320} n={2} />
-      <Marker x={340} y={150} n={3} tone="green" />
-      <Label x={620} y={320} text="Signal early and line up" />
-      <Label x={620} y={365} text="Watch the front corners" tone="amber" />
-      <Label x={220} y={500} text="Approach slowly" />
-      <Label x={400} y={500} text="Stop inside the markings" tone="green" />
-      <Label x={640} y={430} text="Reverse out carefully when leaving" tone="amber" />
-    </RoadCanvas>
-  )
-}
-
 export function ReverseBayParkingDiagram() {
   return (
     <RoadCanvas
@@ -465,6 +431,34 @@ export function ThirtyZoneDiagram() {
         <Label x={590} y={160} text="Watch between parked cars" />
         <Label x={400} y={500} text="Right before left often applies" tone="navy" />
       </UrbanRoad>
+    </RoadCanvas>
+  )
+}
+
+export function ForwardBayParkingDiagram() {
+  return (
+    <RoadCanvas
+      title="Forward parking into a bay on the right between two parked cars"
+      label="Forward bay parking diagram"
+    >
+      <rect x="0" y="0" width="800" height="560" fill={C.bg} />
+      <rect x="110" y="60" width="580" height="460" rx="22" fill="#e2e8f0" />
+      <rect x="110" y="290" width="580" height="100" fill={C.asphalt} />
+      <line x1="110" y1="390" x2="690" y2="390" stroke={C.line} strokeWidth="3" opacity="0.8" />
+      <line x1="110" y1="520" x2="690" y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
+      {[220, 320, 420, 520, 620].map((x) => (
+        <line key={x} x1={x} y1="390" x2={x} y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
+      ))}
+      <rect x="320" y="390" width="100" height="130" fill={C.path} opacity="0.14" />
+      <line x1="320" y1="290" x2="320" y2="390" stroke={C.amber} strokeWidth="3" strokeDasharray="7 6" />
+      <Car x={270} y={455} rotate={180} color={C.other} label="Parked" />
+      <Car x={470} y={455} rotate={180} color={C.other} label="Parked" />
+      <Car x={190} y={345} rotate={90} color={C.ego} dark={C.egoDark} label="You" indicator="right" />
+      <Label x={370} y={540} text="Empty bay" tone="green" />
+      <Label x={330} y={270} text="Stop: shoulder aligned" tone="amber" />
+      <Label x={620} y={160} text="Bay on the right" />
+      <Label x={230} y={330} text="Car 1" />
+      <Label x={510} y={330} text="Car 2" />
     </RoadCanvas>
   )
 }

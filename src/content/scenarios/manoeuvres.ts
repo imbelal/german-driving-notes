@@ -629,50 +629,64 @@ export const manoeuvreScenarios: Scenario[] = [
   {
     id: 'forward-bay-parking',
     category: 'parking',
-    title: 'Forward parking into a bay',
-    germanTerm: 'Vorwärts einparken',
+    title: 'Forward parking into a bay on the right',
+    germanTerm: 'Vorwärts einparken in eine Parklücke rechts',
     summary:
-      'Forward parking is the easier way into a perpendicular or angled bay: line up, drive in slowly and keep the front corners clear.',
+      'In a tight bay between two parked cars, a single forward turn is often not enough. Drive past the first car, turn in, then use a short reverse correction to align before driving forward.',
     keyRule:
-      'Signal early, line up with the bay, drive in slowly and stop inside the markings. Reverse out carefully when you leave.',
+      'Stop when your driver’s shoulder is aligned with the end of the first parked car, turn full right, and expect a reverse correction in a narrow bay.',
     diagram: 'forward-bay-parking',
-    difficulty: 2,
+    difficulty: 3,
     steps: [
       {
-        title: 'Choose and approach',
+        title: 'Approach slowly',
         detail:
-          'Pick a bay with enough space. Indicate early, reduce speed and approach at a shallow angle so the car can enter without cutting the corner.',
+          'Indicate right, check the mirrors and right blind spot, and keep enough space from the parked cars. Move past the first car at walking pace.',
       },
       {
-        title: 'Line up',
+        title: 'Align your shoulder',
         detail:
-          'Keep enough distance from the cars beside the bay. Check the mirrors, the bay markings and the front corners before turning in.',
+          'Stop when your driver’s shoulder is aligned with the end of the first parked car. This position gives you the turning room you need for the bay.',
       },
       {
-        title: 'Drive in',
+        title: 'Turn in full right',
         detail:
-          'Drive forward slowly and steer into the bay. Watch the front bumper and the cars on both sides; stop before the kerb or wheel stop.',
+          'Turn the wheel fully right and drive forward into the bay. Stop before your front corner reaches the second car. A compact SUV such as a BMW X2 may not finish the turn in one movement.',
       },
       {
-        title: 'Stop and secure',
+        title: 'Reverse correction',
         detail:
-          'Stop inside the markings, select P or the correct gear, apply the parking brake and switch off the engine. Check the doors before opening them.',
+          'Select reverse, check all around, turn the wheel fully left and reverse until the front of your car is aligned with the bay entrance. Move slowly and be ready to correct again.',
+      },
+      {
+        title: 'Drive forward and finish',
+        detail:
+          'Select drive or first gear, steer straight and drive forward into the bay. Straighten the car, stop before the far end, apply the parking brake and select the correct gear.',
+      },
+      {
+        title: 'Leave when the examiner says left or right',
+        detail:
+          'The examiner may now say “links” or “rechts”. Select reverse, check all around, reverse out while steering to the chosen side, then select drive and move away.',
       },
     ],
     mistakes: [
-      'Approaching too fast or too wide and cutting the corner.',
-      'Hitting the kerb or the car beside the bay.',
-      'Forgetting to signal or to check for traffic when leaving.',
+      'Turning too early and hitting the first parked car.',
+      'Continuing forward until the front corner touches the second car.',
+      'Reversing without checking the mirrors and blind spot.',
+      'Refusing the reverse correction when the bay is too tight.',
+      'Forgetting the blind spot when reversing out after being told left or right.',
     ],
     examTips: [
-      'Forward parking is easier, but you must still reverse out safely. Check the rear and the blind spot before moving.',
-      'Use the bay lines and your mirrors as reference points. Stop if you are unsure and correct your position.',
+      'Corrections are allowed. A clean reverse correction is better than forcing a single turn.',
+      'Use fixed reference points for your shoulder and the front corner, and check them in a quiet car park.',
+      'If you are unsure, pull out and restart the manoeuvre instead of squeezing the car in.',
+      'Listen for “links” and “rechts” after parking: reverse out, turn, then drive away.',
     ],
     rules: [
-      'Park only inside marked bays and do not block access or fire lanes.',
-      'When reversing out of a bay, give way to traffic and pedestrians.',
+      'When reversing, you must check all around and give way to other road users (StVO §9).',
+      'Parking must not endanger or obstruct other traffic (StVO §12).',
     ],
-    tags: ['parking', 'forward parking', 'Vorwärts einparken', 'bay parking'],
+    tags: ['parking', 'bay parking', 'forward parking', 'reference points', 'BMW X2', 'links', 'rechts'],
   },
   {
     id: 'reverse-bay-parking',

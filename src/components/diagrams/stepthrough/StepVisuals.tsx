@@ -13,6 +13,47 @@ export function StepVisual({ id, step }: { id: string; step: number }) {
       return <RoundaboutStep step={step} />
     case 'parking':
       return <ParkingStep step={step} />
+    case 'forward-bay-parking': {
+      const ego = [
+        { x: 315, y: 345, rotate: 90 },
+        { x: 365, y: 395, rotate: 135 },
+        { x: 345, y: 385, rotate: 160 },
+        { x: 370, y: 455, rotate: 180 },
+        { x: 370, y: 455, rotate: 180 },
+      ][Math.min(step, 4)]
+      const guide = [
+        'Drive past car 1',
+        'Full right — watch car 2',
+        'Reverse, full left',
+        'Drive forward',
+        'Parked — secure the car',
+      ][Math.min(step, 4)]
+      return (
+        <RoadCanvas title="Step-by-step forward parking into a bay on the right" label="Forward bay parking step-through">
+          <rect x="0" y="0" width="800" height="560" fill={C.bg} />
+          <rect x="110" y="60" width="580" height="460" rx="22" fill="#e2e8f0" />
+          <rect x="110" y="290" width="580" height="100" fill={C.asphalt} />
+          <line x1="110" y1="390" x2="690" y2="390" stroke={C.line} strokeWidth="3" opacity="0.8" />
+          <line x1="110" y1="520" x2="690" y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
+          {[220, 320, 420, 520, 620].map((x) => (
+            <line key={x} x1={x} y1="390" x2={x} y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
+          ))}
+          <rect x="320" y="390" width="100" height="130" fill={C.path} opacity="0.14" />
+          <line x1="320" y1="290" x2="320" y2="390" stroke={C.amber} strokeWidth="3" strokeDasharray="7 6" />
+          <Car x={270} y={455} rotate={180} color={C.other} />
+          <Car x={470} y={455} rotate={180} color={C.other} />
+          {step === 0 && <PathArrow d="M230 345 L305 345" color={C.path} />}
+          {step === 1 && <PathArrow d="M310 345 Q350 345 365 380 Q370 395 365 395" color={C.path} />}
+          {step === 2 && <PathArrow d="M365 395 Q355 390 345 385" color={C.amber} dashed />}
+          {(step === 3 || step === 4) && <PathArrow d="M345 385 Q355 425 370 455" color={C.path} />}
+          <Car x={ego.x} y={ego.y} rotate={ego.rotate} color={C.ego} dark={C.egoDark} label="You" indicator="right" />
+          <Label x={400} y={270} text={guide} tone={step >= 4 ? 'green' : 'amber'} />
+          <Label x={230} y={375} text="Car 1" />
+          <Label x={510} y={375} text="Car 2" />
+          <Label x={370} y={540} text="Empty bay" tone="green" />
+        </RoadCanvas>
+      )
+    }
     default:
       return null
   }
