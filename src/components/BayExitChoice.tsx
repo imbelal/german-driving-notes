@@ -18,21 +18,21 @@ export function BayExitChoice() {
   const isLeft = direction === 'left'
   const car =
     !direction
-      ? { x: 370, y: 455, rotate: 180 }
+      ? { x: 325, y: 455, rotate: 180 }
       : stage === 0
-        ? { x: 370, y: 360, rotate: 180 }
+        ? { x: 325, y: 360, rotate: 180 }
         : stage === 1
           ? isLeft
-            ? { x: 320, y: 345, rotate: -90 }
-            : { x: 420, y: 345, rotate: 90 }
+            ? { x: 270, y: 345, rotate: -90 }
+            : { x: 380, y: 345, rotate: 90 }
           : isLeft
-            ? { x: 200, y: 345, rotate: -90 }
-            : { x: 540, y: 345, rotate: 90 }
+            ? { x: 160, y: 345, rotate: -90 }
+            : { x: 500, y: 345, rotate: 90 }
 
   const reversePath = isLeft
-    ? 'M370 455 L370 360 Q345 350 320 345'
-    : 'M370 455 L370 360 Q395 350 420 345'
-  const drivePath = isLeft ? 'M320 345 L190 345' : 'M420 345 L550 345'
+    ? 'M325 455 L325 360 Q300 350 270 345'
+    : 'M325 455 L325 360 Q350 350 380 345'
+  const drivePath = isLeft ? 'M270 345 L150 345' : 'M380 345 L510 345'
   const stageLabel = !direction
     ? 'Choose left or right'
     : stage === 0
@@ -95,19 +95,19 @@ export function BayExitChoice() {
           <rect x="110" y="290" width="580" height="100" fill={C.asphalt} />
           <line x1="110" y1="390" x2="690" y2="390" stroke={C.line} strokeWidth="3" opacity="0.8" />
           <line x1="110" y1="520" x2="690" y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
-          {[220, 320, 420, 520, 620].map((x) => (
+          {[220, 290, 360, 430, 500, 570, 640].map((x) => (
             <line key={x} x1={x} y1="390" x2={x} y2="520" stroke={C.line} strokeWidth="3" opacity="0.8" />
           ))}
-          <rect x="320" y="390" width="100" height="130" fill={C.path} opacity="0.14" />
-          <Car x={270} y={455} rotate={180} color={C.other} />
-          <Car x={470} y={455} rotate={180} color={C.other} />
+          <rect x="290" y="390" width="70" height="130" fill={C.path} opacity="0.14" />
+          <Car x={255} y={455} rotate={180} color={C.other} />
+          <Car x={395} y={455} rotate={180} color={C.other} />
           {direction && stage >= 0 && <PathArrow d={reversePath} color={C.amber} dashed />}
           {direction && stage >= 2 && <PathArrow d={drivePath} color={C.path} />}
           <Car x={car.x} y={car.y} rotate={car.rotate} color={C.ego} dark={C.egoDark} label="You" />
           <Label x={400} y={270} text={stageLabel} tone={stage === 2 && direction ? 'green' : 'amber'} />
           <Label x={230} y={375} text="Car 1" />
-          <Label x={510} y={375} text="Car 2" />
-          <Label x={370} y={540} text="Empty bay" tone="green" />
+          <Label x={430} y={375} text="Car 2" />
+          <Label x={325} y={540} text="Empty bay" tone="green" />
         </RoadCanvas>
 
         <div className="mt-3 rounded-xl border border-line bg-paper p-3.5">

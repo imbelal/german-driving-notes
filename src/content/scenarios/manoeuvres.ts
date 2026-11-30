@@ -691,50 +691,63 @@ export const manoeuvreScenarios: Scenario[] = [
   {
     id: 'reverse-bay-parking',
     category: 'parking',
-    title: 'Reverse parking into a bay',
-    germanTerm: 'Rückwärts einparken',
+    title: 'Reverse parking into a bay on the right',
+    germanTerm: 'Rückwärts einparken in eine Parklücke rechts',
     summary:
-      'Reverse parking into a bay gives you a safer view when leaving. Drive past the bay, stop, then reverse in slowly with all-round observation.',
+      'Reverse parking between two cars is a reference-point manoeuvre. Drive past the empty bay, stop at the C-pillar reference, reverse with full right, then pull forward with full left to find the left line before reversing straight.',
     keyRule:
-      'Drive past the bay, stop beyond it, reverse slowly with the mirrors and rear corners in view, and straighten inside the markings.',
+      'Stop when the end of the front car appears in the C-pillar window, reverse full right, and if the rear approaches Car 1, stop and pull forward with full left until the left parking line appears in the left mirror.',
     diagram: 'reverse-bay-parking',
     difficulty: 3,
     steps: [
       {
         title: 'Drive past the bay',
         detail:
-          'Signal early and drive slowly past the bay. Stop when the rear of your car is about one bay width beyond the space you want.',
+          'Signal right and drive slowly past the empty bay. Stop when the rear end of the front car is visible in the C-pillar window of your car.',
       },
       {
-        title: 'Check before reversing',
+        title: 'Full right in reverse',
         detail:
-          'Select R, check both mirrors, the rear window and the blind spot. Look for pedestrians, cyclists and other cars before moving.',
+          'Check all around, select reverse and turn the wheel fully right. Let the rear of the car swing towards the bay.',
       },
       {
-        title: 'Reverse into the bay',
+        title: 'Stop at the Car 1 corner',
         detail:
-          'Reverse slowly and steer into the bay. Watch the rear corners and the cars on both sides; correct early if the angle is wrong.',
+          'A compact SUV such as a BMW X2 may not fit in one movement. The rear corner approaches Car 1, the left-hand parked car. Stop before touching it.',
       },
       {
-        title: 'Straighten and secure',
+        title: 'Full left and move forward',
         detail:
-          'Straighten the wheels, stop inside the markings and secure the car with P and the parking brake. Check the doors before opening them.',
+          'Stop at the corner, turn the wheel fully left and move forward a little until the left parking line appears in the left mirror. This pulls the car forward and reduces the angle.',
+      },
+      {
+        title: 'Reverse straight',
+        detail:
+          'Select reverse, straighten the wheel and continue backing slowly into the bay. Watch both mirrors and the rear corners.',
+      },
+      {
+        title: 'Finish and secure',
+        detail:
+          'Stop inside the markings with the car straight, apply the parking brake, select the correct gear and leave the bay forwards when ready.',
       },
     ],
     mistakes: [
-      'Starting the reverse too early or too late.',
-      'Reversing without a full check around the car.',
-      'Hitting the kerb or the cars beside the bay.',
+      'Driving too far past the bay or stopping too early.',
+      'Turning the wheel right too late and missing the bay.',
+      'Continuing until the rear hits Car 1 instead of stopping and correcting.',
+      'Forgetting to look for the left parking line in the left mirror.',
+      'Trying to reverse out of the angle instead of pulling forward with full left.',
     ],
     examTips: [
-      'Reverse slowly. Small steering corrections are easier to control than one large movement.',
-      'If you cannot see the space clearly, stop and start again. Exiting the bay forwards is safer.',
+      'The C-pillar reference is a guide, not a guarantee. Adjust it to your seat position and the BMW X2’s body shape.',
+      'Corrections are allowed. Stop, turn full left and move forward a little to find the line, then reverse straight rather than forcing the car into Car 1.',
+      'Reverse slowly with both mirrors and the rear window in view. Exiting forwards afterwards is safer.',
     ],
     rules: [
-      'When reversing, you must check all around and give way to other road users.',
+      'When reversing, you must check all around and give way to other road users (StVO §9).',
       'Park only inside marked bays and keep entrances and fire lanes clear.',
     ],
-    tags: ['parking', 'reverse parking', 'Rückwärts einparken', 'bay parking'],
+    tags: ['parking', 'reverse parking', 'Rückwärts einparken', 'bay parking', 'BMW X2', 'C-pillar'],
   },
   {
     id: 'hill-parking',

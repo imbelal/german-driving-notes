@@ -141,6 +141,38 @@ export const stepThroughs: StepThroughLesson[] = [
     ],
   },
   {
+    scenarioId: 'reverse-bay-parking',
+    title: 'Step through reverse bay parking',
+    description: 'Use the C-pillar reference, reverse with full right, correct with full left and finish straight.',
+    visual: 'reverse-bay-parking',
+    steps: [
+      {
+        title: 'Drive past the bay',
+        detail: 'Stop when the rear end of the front car is visible in the C-pillar window.',
+      },
+      {
+        title: 'Full right reverse',
+        detail: 'Check all around, select reverse and turn the wheel fully right.',
+      },
+      {
+        title: 'Stop at the Car 1 corner',
+        detail: 'A BMW X2 may not fit in one movement. The rear approaches Car 1, so stop before touching it.',
+      },
+      {
+        title: 'Full left and move forward',
+        detail: 'Turn fully left and move forward a little until the left parking line appears in the left mirror.',
+      },
+      {
+        title: 'Reverse straight',
+        detail: 'Select reverse, straighten the wheel and continue backing slowly into the bay.',
+      },
+      {
+        title: 'Finish parked',
+        detail: 'Stop straight inside the markings, secure the car and leave forwards when ready.',
+      },
+    ],
+  },
+  {
     scenarioId: 'forward-bay-parking',
     title: 'Step through forward bay parking',
     description: 'Approach past the first car, turn into the bay, reverse-correct and drive forward.',
